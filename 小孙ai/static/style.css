@@ -1,0 +1,116 @@
+* { box-sizing: border-box }
+:root {
+  --teal-500: #0FBFBF;
+  --teal-700: #0A8F8F;
+  --orange-500: #FF8A3D;
+  --orange-700: #D96A1F;
+  --bg: #F7F9FB;
+  --card: #FFFFFF;
+  --border: #E6E8EB;
+  --text: #1E2126;
+  --text-secondary: #5B6472;
+}
+[data-theme="dark"] {
+  --teal-500: #12A9A9;
+  --teal-700: #0B7C7C;
+  --orange-500: #E07A35;
+  --orange-700: #B85F22;
+  --bg: #121417;
+  --card: #171A1F;
+  --border: #2A2F37;
+  --text: #E6E8EB;
+  --text-secondary: #AAB1BD;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  color: var(--text);
+  background: var(--bg);
+}
+header {
+  background: linear-gradient(135deg, var(--teal-700), var(--orange-700));
+  color: #fff;
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.05) }
+main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: calc(100vh - 56px);
+}
+#chat {
+  padding: 16px;
+  overflow-y: auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+.msg {
+  max-width: 72ch;
+  padding: 10px 12px;
+  border-radius: 14px;
+  margin: 8px 0;
+  line-height: 1.6;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.msg.user {
+  background: #DFF7F7;
+  margin-left: auto;
+  color: var(--text);
+}
+.msg.assistant {
+  background: var(--card);
+  border-left: 3px solid var(--orange-500);
+}
+form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--card);
+  color: var(--text);
+}
+input::placeholder { color: var(--text-secondary) }
+input:focus-visible {
+  border-color: var(--teal-500);
+  box-shadow: 0 0 0 2px rgba(15,191,191,0.15);
+}
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--teal-500);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { filter: brightness(0.98) }

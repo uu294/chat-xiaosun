@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>小孙聊天</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header>小孙聊天</header>
+    <main>
+      <div id="chat"></div>
+      <form id="form">
+        <input id="input" type="text" placeholder="输入内容..." autocomplete="off">
+        <button type="submit">发送</button>
+      </form>
+    </main>
+    <script>
+      const chat = document.getElementById('chat')
+      const form = document.getElementById('form')
+      const input = document.getElementById('input')
+
+      const messages = [
+        { role: 'system', content: '你叫小孙聊天，请用中文友好交流' }
+      ]
+
+      function addMessage(role, content) {
+        const item = document.createElement('div')
+        item.className = `msg ${role}`
+        item.textContent = content
+        chat.appendChild(item)
+        chat.scrollTop = chat.scrollHeight
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault()
+        const text = input.value.trim()
+        if (!text) return
+        if (text.includes('我要比较实力')) {
+          window.open('https://uu294.github.io/Comparing-strength-/', '_blank')
+          addMessage('assistant', '已为你打开实力对比局')
+          messages.push({ role: 'assistant', content: '已打开实力对比局' })
+          input.value = ''
+          return
+        }
+        addMessage('user', text)
+        messages.push({ role: 'user', content: text })
+        input.value = ''
+        try {
+          const r = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages })
+          })
+          const data = await r.json()
+          const reply = data.reply || ''
+          addMessage('assistant', reply)
+          messages.push({ role: 'assistant', content: reply })
+        } catch {
+          addMessage('assistant', '抱歉，服务暂时不可用')
+        }
+      })
+    </script>
+  </body>
+  </html>
